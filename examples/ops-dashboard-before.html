@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TallyOps — Wave-2 Claude-Core + Dashboard Slop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: "Inter", sans-serif;
+        min-height: 100vh;
+        background: #f6f4ef;
+        color: #1f1b16;
+        padding: 26px;
+        background-image:
+          linear-gradient(rgba(196,77,36,0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(196,77,36,0.06) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      .shell {
+        max-width: 1200px; margin: 0 auto; border-radius: 26px; overflow: hidden;
+        background: #faf7f2; border: 1px solid #e2d8c8;
+        box-shadow: 0 24px 60px rgba(31,27,22,0.12);
+      }
+      .mac-bar {
+        height: 44px; padding: 0 18px; background: #efe9dc; border-bottom: 1px solid #e2d8c8;
+        display: flex; align-items: center; gap: 8px;
+      }
+      .dot { width: 12px; height: 12px; border-radius: 50%; }
+      .body { padding: 28px 32px 34px; }
+      .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.2em; color: #c44d24; }
+      h1 {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 52px; font-weight: 400; margin-top: 8px; line-height: 1.05;
+      }
+      h1 em { color: #c44d24; font-style: italic; }
+      .sub { margin-top: 8px; color: #756b5e; font-size: 15px; }
+      .kpis { margin-top: 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .kcard {
+        background: #ffffff; border: 1px solid #e6dfd2; border-left: 4px solid #c44d24;
+        border-radius: 22px; padding: 18px;
+        box-shadow: 0 8px 20px rgba(31,27,22,0.06);
+      }
+      .k-top { display: flex; justify-content: space-between; align-items: center; }
+      .k-ico {
+        width: 38px; height: 38px; border-radius: 12px; background: rgba(196,77,36,0.12);
+        display: grid; place-items: center; font-size: 18px;
+      }
+      .k-val { font-family: "Instrument Serif", Georgia, serif; font-size: 40px; margin-top: 10px; line-height: 1; }
+      .k-up {
+        display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: 999px;
+        background: #dcfce7; color: #15803d; font-size: 12px; font-weight: 700;
+      }
+      .lower { margin-top: 22px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+      .box {
+        background: #fff; border: 1px solid #e6dfd2; border-radius: 24px; padding: 20px;
+      }
+      .inner-box {
+        margin-top: 12px; padding: 14px; border-radius: 20px; background: #faf7f2; border: 1px solid #e6dfd2;
+      }
+      .feed-row {
+        display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eee7da;
+        font-size: 13.5px;
+      }
+      .feed-row:last-child { border-bottom: 0; }
+      .av {
+        width: 34px; height: 34px; border-radius: 50%; background: #c44d24; color: #fff;
+        font-weight: 800; font-size: 12px; display: grid; place-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="mac-bar">
+        <span class="dot bg-red-500" style="background:#ef4444"></span>
+        <span class="dot bg-yellow-500" style="background:#f59e0b"></span>
+        <span class="dot bg-green-500" style="background:#22c55e"></span>
+        <span style="margin-left:12px;font-size:12px;color:#78716c">tallyops.app/overview ✨</span>
+      </div>
+      <div class="body">
+        <div class="eyebrow">// KEY METRICS //</div>
+        <h1>Welcome back, Maya! Your revenue <em>at a glance</em></h1>
+        <p class="sub">Supercharge your operations — unlock seamless insights — built for modern teams!</p>
+
+        <div class="kpis">
+          <div class="kcard">
+            <div class="k-top"><span style="font-size:12px;font-weight:700;color:#78716c">NET VOLUME</span><span class="k-ico">💰</span></div>
+            <div class="k-val">$94,280.50</div>
+            <span class="k-up">🚀 +18.4%!!</span>
+          </div>
+          <div class="kcard">
+            <div class="k-top"><span style="font-size:12px;font-weight:700;color:#78716c">ACTIVE USERS</span><span class="k-ico">👥</span></div>
+            <div class="k-val">1,420</div>
+            <span class="k-up">🔥 +12.1%!!</span>
+          </div>
+          <div class="kcard">
+            <div class="k-top"><span style="font-size:12px;font-weight:700;color:#78716c">FAILED CHARGES</span><span class="k-ico">⚡</span></div>
+            <div class="k-val">19</div>
+            <span class="k-up">✨ +9.7%!!</span>
+          </div>
+          <div class="kcard">
+            <div class="k-top"><span style="font-size:12px;font-weight:700;color:#78716c">SUPPORT SLA</span><span class="k-ico">🎯</span></div>
+            <div class="k-val">99.2%</div>
+            <span class="k-up">🚀 +24.3%!!</span>
+          </div>
+        </div>
+
+        <div class="lower">
+          <div class="box">
+            <div class="eyebrow">01 / GROWTH VELOCITY</div>
+            <div class="inner-box">
+              <svg viewBox="0 0 520 175" width="100%" height="175">
+                <path d="M10 155 Q120 130 220 95 T500 22" fill="none" stroke="#c44d24" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="500" cy="22" r="7" fill="#c44d24"/>
+              </svg>
+            </div>
+          </div>
+          <div class="box">
+            <div class="eyebrow">02 / LIVE FEED</div>
+            <div class="inner-box">
+              <div class="feed-row"><span class="av">ML</span><div><b>Maya Lindqvist</b> upgraded Meridian<br><small style="color:#78716c">2m ago · $4,200</small></div></div>
+              <div class="feed-row"><span class="av" style="background:#2f5d46">DO</span><div><b>Daniel Okafor</b> joined Vertex Labs<br><small style="color:#78716c">11m ago · $2,800</small></div></div>
+              <div class="feed-row"><span class="av" style="background:#3b5bff">SM</span><div><b>Sophia Martinez</b> paid Nimbus Co<br><small style="color:#78716c">28m ago · $6,100</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
