@@ -1,0 +1,23 @@
+---
+description: Automatically enforce devibe human-crafted UI standards whenever creating or editing web frontends.
+globs:
+  - "**/*.html"
+  - "**/*.htm"
+  - "**/*.css"
+  - "**/*.scss"
+  - "**/*.jsx"
+  - "**/*.tsx"
+  - "**/*.vue"
+  - "**/*.svelte"
+  - "**/*.astro"
+alwaysApply: false
+---
+
+# Auto-Devibe (Human-Crafted Web UI)
+
+Before writing or refactoring frontend markup or CSS, load and follow the `devibe` skill (`skills/devibe/SKILL.md`):
+
+- Never ship Wave-1 neon AI slop (purple/indigo gradients, glow orbs, glass pill navs, emoji chrome, `>=16px` bubble corners, `opacity: 0` scroll traps, `transition-all`, fake `10,000+` stars).
+- Never ship Wave-2 "Claude-core" slop on SaaS/fintech/devtool sites (warm beige `#f6f4ef` + terracotta `#c44d24` + serif H1 with one italicized colored word + 3-fact strips + toy CSS widget boxes).
+- Commit to a domain-authentic art direction with restrained concentric radii (`4–10px`), unified `1.5px` line icons, real product density / focal craft pieces, and intentional page closure.
+- Verify with `scan_vibe_slop.py` (`0` high/medium hits) plus desktop (`1920×1080`, `1280×800`) and mobile (`390×844`) checks.

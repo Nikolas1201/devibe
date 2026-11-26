@@ -1,0 +1,14 @@
+{
+  "name": "devibe-marketplace",
+  "owner": {
+    "name": "Nikolas1201",
+    "url": "https://github.com/Nikolas1201"
+  },
+  "plugins": [
+    {
+      "name": "devibe",
+      "source": "./",
+      "description": "Agent skill + 35-rule static scanner + live DOM craft audit that prevents Wave-1 neon slop and Wave-2 Claude-core defaults."
+    }
+  ]
+}

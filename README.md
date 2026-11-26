@@ -84,14 +84,19 @@ Most "anti-slop" prompts fail in two predictable ways:
 ## What's Inside
 
 ```text
-skills/devibe/
-├── SKILL.md                           # 6-phase audit -> art direction -> refactor -> verify runbook
-├── references/
-│   ├── slop-catalog.md                # Wave-1 neon slop + Wave-2 Claude-core + fake entity & UX catalog
-│   ├── human-craft-playbook.md        # 6 domain archetypes + 4 hero architectures + optical/CSS craft rules
-│   └── dom-audit-checklist.md         # Live browser JS audit (1920×1080, 1280×800, 390×844)
-└── scripts/
-    └── scan_vibe_slop.py              # Zero-dependency Python 3 static scanner (35+ rules)
+devibe/
+├── plugin.json                        # Google Antigravity plugin manifest (auto-loads skill + always-on rule)
+├── rules/AGENTS.md                    # Always-on Auto-Devibe rule (prevents slop automatically on every UI task)
+├── .claude-plugin/                    # Claude Code plugin & marketplace manifests
+├── .cursor/rules/devibe.mdc           # Cursor auto-attach rule for *.html, *.css, *.tsx, *.jsx, *.vue, *.svelte
+└── skills/devibe/
+    ├── SKILL.md                       # Proactive 6-phase audit -> art direction -> refactor -> verify runbook
+    ├── references/
+    │   ├── slop-catalog.md            # Wave-1 neon slop + Wave-2 Claude-core + fake entity & UX catalog
+    │   ├── human-craft-playbook.md    # 6 domain archetypes + 4 hero architectures + optical/CSS craft rules
+    │   └── dom-audit-checklist.md     # Live browser JS audit (1920×1080, 1280×800, 390×844)
+    └── scripts/
+        └── scan_vibe_slop.py          # Zero-dependency Python 3 static scanner (35+ rules)
 ```
 
 ### Static Scanner (`scan_vibe_slop.py`)
@@ -129,40 +134,55 @@ An executable browser snippet checked across **`1920×1080`**, **`1280×800`**, 
 
 ---
 
-## Install
+## Install (Automatic Mode — Every Website Non-Slop By Default)
 
-### Google Antigravity
+`devibe` ships with both a **proactive `SKILL.md` description** (so agents automatically activate it on any frontend task) AND native **always-on / file-glob rules** for automatic enforcement without typing `/devibe`.
 
-Global (available across every workspace via `/devibe`):
+### Google Antigravity (Recommended: Plugin Install -> Auto-Enforced Globally)
+
+Installing the full repo into `~/.gemini/config/plugins/devibe` activates both the `/devibe` skill **and** `rules/AGENTS.md` (`trigger: always_on`) across every workspace automatically:
 
 ```bash
-git clone https://github.com/Nikolas1201/devibe.git
-mkdir -p ~/.gemini/config/skills
-cp -r devibe/skills/devibe ~/.gemini/config/skills/
+mkdir -p ~/.gemini/config/plugins
+git clone https://github.com/Nikolas1201/devibe.git ~/.gemini/config/plugins/devibe
 ```
 
 Windows PowerShell:
 
 ```powershell
-git clone https://github.com/Nikolas1201/devibe.git
-New-Item -ItemType Directory -Force "$HOME\.gemini\config\skills" | Out-Null
-Copy-Item -Recurse -Force ".\devibe\skills\devibe" "$HOME\.gemini\config\skills\devibe"
+New-Item -ItemType Directory -Force "$HOME\.gemini\config\plugins" | Out-Null
+git clone https://github.com/Nikolas1201/devibe.git "$HOME\.gemini\config\plugins\devibe"
 ```
 
-Project-local: copy `skills/devibe` into `.agents/skills/devibe` at your repo root.
+> Prefer manual skill-only install? Copy only `skills/devibe` into `~/.gemini/config/skills/devibe` (or `.agents/skills/devibe` per project).
 
-### Claude Code / Codex / Cursor
+### Claude Code
 
 ```bash
-# Global (Codex / cross-agent standard)
-mkdir -p ~/.agents/skills && cp -r devibe/skills/devibe ~/.agents/skills/
-
-# Global (Claude Code)
-mkdir -p ~/.claude/skills && cp -r devibe/skills/devibe ~/.claude/skills/
-
-# Single project
-mkdir -p .agents/skills && cp -r devibe/skills/devibe .agents/skills/
+claude plugin install devibe --marketplace Nikolas1201/devibe
 ```
+
+*(Optional: copy `rules/AGENTS.md` into your `~/.claude/CLAUDE.md` or project `CLAUDE.md` to enforce it unconditionally in addition to proactive skill matching.)*
+
+### Cursor
+
+Copy the skill and the glob-triggered `.cursor/rules/devibe.mdc` rule into your project (auto-attaches on `*.html`, `*.css`, `*.scss`, `*.jsx`, `*.tsx`, `*.vue`, `*.svelte`, `*.astro`):
+
+```bash
+git clone https://github.com/Nikolas1201/devibe.git /tmp/devibe
+mkdir -p .agents/skills .cursor/rules
+cp -r /tmp/devibe/skills/devibe .agents/skills/
+cp /tmp/devibe/.cursor/rules/devibe.mdc .cursor/rules/
+```
+
+### Codex / Cross-Agent
+
+```bash
+git clone https://github.com/Nikolas1201/devibe.git /tmp/devibe
+mkdir -p ~/.agents/skills && cp -r /tmp/devibe/skills/devibe ~/.agents/skills/
+```
+
+*(Append `rules/AGENTS.md` to your `AGENTS.md` to make it unconditionally active on every project.)*
 
 ---
 

@@ -1,0 +1,11 @@
+{
+  "name": "devibe",
+  "description": "Turn vibe-coded AI frontends into serious, human-crafted software. Automatically prevents Wave-1 neon slop and Wave-2 Claude-core defaults across websites, apps, and dashboards.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Nikolas1201",
+    "url": "https://github.com/Nikolas1201"
+  },
+  "repository": "https://github.com/Nikolas1201/devibe",
+  "license": "MIT"
+}

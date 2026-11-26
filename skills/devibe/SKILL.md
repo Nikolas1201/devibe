@@ -1,16 +1,17 @@
 ---
 name: devibe
 description: >-
-  Audits a website or web app to detect every vibe-coded / AI-generated ("AI slop" and
-  Wave-2 "Claude-core") visual, structural, typographic, interactive, and copywriting tell,
-  then refactors it into a serious, credible, human-crafted interface. Use when a user asks
-  to "devibe", "make this look human-made", "remove the AI/vibe-coded look", "de-slopify",
-  "fix the generic SaaS/Tailwind look", or audit and elevate an AI-generated frontend.
+  Automatically use whenever creating, designing, redesigning, editing, or reviewing ANY
+  website, landing page, web app, dashboard, or frontend UI (HTML, CSS, Tailwind, React,
+  Next.js, Vue, Svelte) — as well as when asked to "devibe", "make this look human-made",
+  "de-slopify", or remove the AI/vibe-coded look. Prevents Wave-1 neon AI slop and Wave-2
+  "Claude-core" defaults from the first line of code, audits existing UIs with a 35-rule
+  static scanner + live DOM craft check, and ships serious, human-crafted interfaces.
 ---
 
 # Devibe
 
-Eliminate every detectable trace of vibe-coded / AI-generated UI ("AI slop") and rebuild the interface with genuine human design craft, intentional art direction, and rock-solid frontend engineering.
+Build every new website or web app with genuine human design craft from the first line of code — and strip every detectable trace of vibe-coded / AI-generated UI ("AI slop" and Wave-2 "Claude-core") out of existing frontends.
 
 Do **not** replace one AI template with another "minimalist" template. Every product has a real domain, audience, and content shape — derive layout, typography, surface system, and voice from the product itself.
 
